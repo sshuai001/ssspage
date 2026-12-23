@@ -22,9 +22,12 @@ type BlogPost = {
   uid: string
 }
 
+export type SocialIconKey = 'github' | 'x'
+
 type SocialLink = {
   label: string
   link: string
+  icon: SocialIconKey
 }
 
 export const PROJECTS: Project[] = [
@@ -82,10 +85,12 @@ export const SOCIAL_LINKS: SocialLink[] = [
   {
     label: 'GitHub',
     link: 'https://github.com/sshuai001',
+    icon: 'github',
   },
   {
     label: 'X',
     link: 'https://x.com/sshuai001',
+    icon: 'x',
   },
 ]
 
