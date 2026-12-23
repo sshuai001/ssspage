@@ -83,6 +83,11 @@ export const SOCIAL_LINKS: SocialLink[] = [
     label: 'GitHub',
     link: 'https://github.com/sshuai001',
   },
+  {
+    label: 'X',
+    link: 'https://x.com/sshuai001',
+  },
 ]
 
 export const EMAIL = 'shaoshuaiss2@gmail.com'
+export const WECHAT_ID = 'shuaishaoss'

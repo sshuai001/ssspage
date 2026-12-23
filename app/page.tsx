@@ -1,6 +1,7 @@
 'use client'
+import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { XIcon } from 'lucide-react'
+import { CheckIcon, CopyIcon, XIcon } from 'lucide-react'
 import { Spotlight } from '@/components/ui/spotlight'
 import { Magnetic } from '@/components/ui/magnetic'
 import {
@@ -17,6 +18,7 @@ import {
   WORK_EXPERIENCE,
   BLOG_POSTS,
   EMAIL,
+  WECHAT_ID,
   SOCIAL_LINKS,
 } from './data'
 
@@ -121,6 +123,51 @@ function MagneticSocialLink({
           ></path>
         </svg>
       </a>
+    </Magnetic>
+  )
+}
+
+function MagneticWechatButton({ wechatId }: { wechatId: string }) {
+  const [copied, setCopied] = useState(false)
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(wechatId)
+    } catch {
+      const input = document.createElement('input')
+      input.value = wechatId
+      document.body.appendChild(input)
+      input.select()
+      document.execCommand('copy')
+      document.body.removeChild(input)
+    }
+    setCopied(true)
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => setCopied(false), 2000)
+  }
+
+  return (
+    <Magnetic springOptions={{ bounce: 0 }} intensity={0.3}>
+      <button
+        type="button"
+        onClick={handleCopy}
+        title={`点击复制微信号：${wechatId}`}
+        className="group relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-zinc-100 px-2.5 py-1 text-sm text-black transition-colors duration-200 hover:bg-zinc-950 hover:text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+      >
+        <span>{copied ? `已复制：${wechatId}` : '微信'}</span>
+        {copied ? (
+          <CheckIcon className="h-3 w-3" />
+        ) : (
+          <CopyIcon className="h-3 w-3" />
+        )}
+      </button>
     </Magnetic>
   )
 }
@@ -266,6 +313,7 @@ export default function Personal() {
               {link.label}
             </MagneticSocialLink>
           ))}
+          {WECHAT_ID && <MagneticWechatButton wechatId={WECHAT_ID} />}
         </div>
       </motion.section>
     </motion.main>
