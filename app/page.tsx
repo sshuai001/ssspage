@@ -144,7 +144,7 @@ function MagneticSocialLink({
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-sm text-black transition-colors duration-200 hover:bg-zinc-950 hover:text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+        className="group relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface"
       >
         <SocialIcon icon={icon} />
         <span>{children}</span>
@@ -174,7 +174,7 @@ function MagneticEmailLink({ email }: { email: string }) {
       <a
         href={`mailto:${email}`}
         title={email}
-        className="group relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-sm text-black transition-colors duration-200 hover:bg-zinc-950 hover:text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+        className="group relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface"
       >
         <MailIcon className="h-3.5 w-3.5 shrink-0" />
         <span>邮箱</span>
@@ -230,7 +230,7 @@ function MagneticWechatButton({ wechatId }: { wechatId: string }) {
         type="button"
         onClick={handleCopy}
         title={`点击复制微信号：${wechatId}`}
-        className="group relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-zinc-100 px-3 py-1 text-sm text-black transition-colors duration-200 hover:bg-zinc-950 hover:text-zinc-50 dark:bg-zinc-800 dark:text-zinc-100 dark:hover:bg-zinc-700"
+        className="group relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface"
       >
         <WechatIcon />
         <span>{copied ? `已复制：${wechatId}` : '微信'}</span>
@@ -257,7 +257,7 @@ export default function Personal() {
         transition={TRANSITION_SECTION}
       >
         <div className="flex-1">
-          <p className="text-zinc-600 dark:text-zinc-400">
+          <p className="text-pretty text-fg-secondary">
             热衷于构建简洁、高效、体验出色的软件与 Web 应用。
           </p>
         </div>
@@ -268,24 +268,26 @@ export default function Personal() {
           variants={VARIANTS_SECTION}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-5 text-lg font-medium">精选项目</h3>
+          <h3 className="mb-5 text-xl font-medium text-balance text-fg-primary">
+            精选项目
+          </h3>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {PROJECTS.map((project) => (
               <div key={project.name} className="space-y-2">
-                <div className="relative rounded-2xl bg-zinc-50/40 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950/40 dark:ring-zinc-800/50">
+                <div className="relative rounded-2xl bg-surface-elevated/60 p-1 ring-1 ring-border-subtle ring-inset">
                   <ProjectVideo src={project.video} />
                 </div>
                 <div className="px-1">
                   <a
-                    className="font-base group relative inline-block font-[450] text-zinc-900 dark:text-zinc-50"
+                    className="font-base group relative inline-block font-[450] text-fg-primary"
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
                   >
                     {project.name}
-                    <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-zinc-900 dark:bg-zinc-50 transition-all duration-200 group-hover:max-w-full"></span>
+                    <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-fg-primary transition-all duration-200 group-hover:max-w-full"></span>
                   </a>
-                  <p className="text-base text-zinc-600 dark:text-zinc-400">
+                  <p className="text-base text-pretty text-fg-muted">
                     {project.description}
                   </p>
                 </div>
@@ -300,11 +302,13 @@ export default function Personal() {
           variants={VARIANTS_SECTION}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-3 text-lg font-medium">文章</h3>
+          <h3 className="mb-3 text-xl font-medium text-balance text-fg-primary">
+            文章
+          </h3>
           <div className="flex flex-col space-y-0">
             <AnimatedBackground
               enableHover
-              className="h-full w-full rounded-lg bg-zinc-100 dark:bg-zinc-900/80"
+              className="h-full w-full rounded-lg bg-surface-elevated"
               transition={{
                 type: 'spring',
                 bounce: 0,
@@ -319,10 +323,10 @@ export default function Personal() {
                   data-id={post.uid}
                 >
                   <div className="flex flex-col space-y-1">
-                    <h4 className="font-normal dark:text-zinc-100">
+                    <h4 className="font-normal text-balance text-fg-primary">
                       {post.title}
                     </h4>
-                    <p className="text-zinc-500 dark:text-zinc-400">
+                    <p className="text-pretty text-fg-muted">
                       {post.description}
                     </p>
                   </div>
@@ -337,7 +341,9 @@ export default function Personal() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-5 text-lg font-medium">联系我</h3>
+        <h3 className="mb-5 text-xl font-medium text-balance text-fg-primary">
+          联系我
+        </h3>
         <div className="flex flex-wrap items-center justify-start gap-3">
           {EMAIL && <MagneticEmailLink email={EMAIL} />}
           {SOCIAL_LINKS.map((link) => (
