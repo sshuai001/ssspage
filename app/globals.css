@@ -79,6 +79,8 @@
   background-color: var(--surface-code);
   color: var(--fg-primary);
   border: 1px solid var(--border-subtle);
+  max-width: 100%;
+  overflow-x: auto;
 }
 
 .prose pre code,

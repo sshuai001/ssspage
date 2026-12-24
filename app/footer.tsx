@@ -39,7 +39,7 @@ function ThemeSwitch() {
     <div
       role="radiogroup"
       aria-label="主题切换"
-      className="inline-flex items-center"
+      className="inline-flex items-center gap-1.5"
     >
       <AnimatedBackground
         className="pointer-events-none rounded-lg bg-surface-elevated"
@@ -59,7 +59,7 @@ function ThemeSwitch() {
           return (
             <button
               key={option.id}
-              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center text-fg-muted transition-colors duration-100 focus-visible:outline-2 data-[checked=true]:text-fg-primary"
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition-colors duration-100 focus-visible:outline-2 data-[checked=true]:text-fg-primary sm:h-9 sm:w-9"
               type="button"
               role="radio"
               aria-checked={isChecked}
@@ -78,12 +78,12 @@ function ThemeSwitch() {
 export function Footer() {
   return (
     <footer className="mt-24 border-t border-border-subtle px-0 py-4">
-      <div className="flex items-center justify-between">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <a
           href="https://github.com/sshuai001"
           target="_blank"
           rel="noopener noreferrer"
-          className="text-xs text-fg-muted transition-colors hover:text-fg-primary"
+          className="inline-flex min-h-11 min-w-11 items-center py-2 pr-2 text-xs text-fg-muted transition-colors hover:text-fg-primary"
         >
           <TextLoop className="text-xs text-fg-muted">
             <span>© 2026 邵帅.</span>

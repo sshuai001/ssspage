@@ -151,7 +151,7 @@ export function ProjectVideo({
             </button>
             <MorphingDialogClose
               ariaLabel="关闭弹窗"
-              className="top-3 right-3 h-10 w-10 rounded-full bg-surface text-fg-primary ring-1 ring-border-subtle hover:bg-surface-hover"
+              className="top-3 right-3 h-11 w-11 rounded-full bg-surface text-fg-primary ring-1 ring-border-subtle hover:bg-surface-hover"
             >
               <XIcon className="h-5 w-5" />
             </MorphingDialogClose>
@@ -164,7 +164,7 @@ export function ProjectVideo({
         onClick={togglePlayback}
         aria-label={isPlaying ? '暂停视频' : '播放视频'}
         aria-pressed={!isPlaying}
-        className="absolute right-2 bottom-2 inline-flex h-9 w-9 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-fg-primary ring-1 ring-border-subtle backdrop-blur-sm transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2"
+        className="absolute right-2 bottom-2 inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-full bg-surface/90 text-fg-primary ring-1 ring-border-subtle backdrop-blur-sm transition-colors hover:bg-surface-elevated focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {isPlaying ? (
           <PauseIcon className="h-4 w-4" aria-hidden="true" />

@@ -80,7 +80,7 @@ export function MagneticSocialLink({
         href={link}
         target="_blank"
         rel="noopener noreferrer"
-        className="group relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface"
+        className="group relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-surface-elevated px-4 py-2.5 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface sm:min-h-9 sm:px-3.5 sm:py-1.5"
       >
         <SocialIcon icon={icon} />
         <span>{children}</span>
@@ -96,7 +96,7 @@ export function MagneticEmailLink({ email }: { email: string }) {
       <a
         href={`mailto:${email}`}
         title={email}
-        className="group relative inline-flex shrink-0 items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface"
+        className="group relative inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-surface-elevated px-4 py-2.5 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface sm:min-h-9 sm:px-3.5 sm:py-1.5"
       >
         <MailIcon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
         <span>邮箱</span>
@@ -138,7 +138,7 @@ export function MagneticWechatButton({ wechatId }: { wechatId: string }) {
         type="button"
         onClick={handleCopy}
         title={`点击复制微信号：${wechatId}`}
-        className="group relative inline-flex shrink-0 cursor-pointer items-center gap-1.5 rounded-full bg-surface-elevated px-3 py-1 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface"
+        className="group relative inline-flex min-h-11 min-w-11 shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-surface-elevated px-4 py-2.5 text-sm text-fg-primary transition-colors duration-200 hover:bg-fg-primary hover:text-surface sm:min-h-9 sm:px-3.5 sm:py-1.5"
       >
         <WechatIcon />
         <span>{copied ? `已复制：${wechatId}` : '微信'}</span>
