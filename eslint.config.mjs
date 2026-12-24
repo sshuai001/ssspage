@@ -17,6 +17,8 @@ const eslintConfig = [
       ".codex/**",
       ".github/**",
       ".impeccable/**",
+      "playwright-report/**",
+      "test-results/**",
     ],
   },
   ...compat.extends("next/core-web-vitals", "next/typescript"),
