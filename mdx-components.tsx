@@ -9,14 +9,29 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       src,
       alt,
       caption,
+      width = 1200,
+      height = 675,
     }: {
       src: string
       alt: string
       caption: string
+      width?: number
+      height?: number
     }) => {
       return (
         <figure>
-          <img src={src} alt={alt} className="rounded-xl" />
+          <div className="aspect-video w-full overflow-hidden rounded-xl bg-surface-elevated">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={src}
+              alt={alt}
+              width={width}
+              height={height}
+              loading="lazy"
+              decoding="async"
+              className="my-0 h-full w-full object-cover"
+            />
+          </div>
           <figcaption className="text-center">{caption}</figcaption>
         </figure>
       )

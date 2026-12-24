@@ -2,31 +2,101 @@
 @plugin '@tailwindcss/typography';
 @custom-variant dark (&:is(.dark *));
 
-/*
-  The default border color has changed to `currentColor` in Tailwind CSS v4,
-  so we've added these compatibility styles to make sure everything still
-  looks the same as it did with Tailwind CSS v3.
+@theme inline {
+  --font-sans: var(--font-geist), 'PingFang SC', 'Hiragino Sans GB',
+    'Microsoft YaHei', 'Noto Sans CJK SC', system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
 
-  If we ever want to remove these styles, we need to add an explicit border
-  color utility to any element that depends on these defaults.
-*/
+  --color-surface: var(--surface);
+  --color-surface-elevated: var(--surface-elevated);
+  --color-surface-hover: var(--surface-hover);
+  --color-surface-code: var(--surface-code);
+  --color-fg-primary: var(--fg-primary);
+  --color-fg-secondary: var(--fg-secondary);
+  --color-fg-muted: var(--fg-muted);
+  --color-border-subtle: var(--border-subtle);
+  --color-border-strong: var(--border-strong);
+}
+
+:root {
+  --surface: #ffffff;
+  --surface-elevated: #f4f4f5;
+  --surface-hover: #e4e4e7;
+  --surface-code: #f4f4f5;
+  --fg-primary: #09090b;
+  --fg-secondary: #3f3f46;
+  --fg-muted: #52525b;
+  --border-subtle: #e4e4e7;
+  --border-strong: #d4d4d8;
+
+  /* Calibrated light-mode syntax tokens (>=4.5:1 on #f4f4f5) */
+  --sh-class: #1d4ed8;
+  --sh-identifier: #18181b;
+  --sh-sign: #3f3f46;
+  --sh-string: #166534;
+  --sh-keyword: #6d28d9;
+  --sh-comment: #52525b;
+  --sh-jsxliterals: #1d4ed8;
+  --sh-property: #115e59;
+  --sh-entity: #9a3412;
+}
+
+.dark {
+  --surface: #09090b;
+  --surface-elevated: #18181b;
+  --surface-hover: #27272a;
+  --surface-code: #18181b;
+  --fg-primary: #fafafa;
+  --fg-secondary: #d4d4d8;
+  --fg-muted: #a1a1aa;
+  --border-subtle: #27272a;
+  --border-strong: #3f3f46;
+
+  /* Calibrated dark-mode syntax tokens (>=4.5:1 on #18181b) */
+  --sh-class: #93c5fd;
+  --sh-identifier: #f4f4f5;
+  --sh-sign: #a1a1aa;
+  --sh-string: #86efac;
+  --sh-keyword: #c4b5fd;
+  --sh-comment: #a1a1aa;
+  --sh-jsxliterals: #93c5fd;
+  --sh-property: #5eead4;
+  --sh-entity: #fcd34d;
+}
+
 @layer base {
   *,
   ::after,
   ::before,
   ::backdrop,
   ::file-selector-button {
-    border-color: var(--color-gray-200, currentColor);
+    border-color: var(--border-subtle, currentColor);
   }
 }
 
-:root {
-  --sh-class: #7aa2f7;
-  --sh-sign: #89ddff;
-  --sh-string: #9ece6a;
-  --sh-keyword: #bb9af7;
-  --sh-comment: #565f89;
-  --sh-jsxliterals: #7aa2f7;
-  --sh-property: #73daca;
-  --sh-entity: #e0af68;
+.prose pre {
+  background-color: var(--surface-code);
+  color: var(--fg-primary);
+  border: 1px solid var(--border-subtle);
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.prose pre code,
+.prose code {
+  font-family: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo,
+    Monaco, Consolas, monospace;
+}
+
+.prose pre code {
+  color: inherit;
+}
+
+.prose :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+
+.prose p {
+  text-wrap: pretty;
 }

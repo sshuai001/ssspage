@@ -7,19 +7,19 @@ import { useEffect, useState } from 'react'
 
 const THEMES_OPTIONS = [
   {
-    label: 'Light',
+    label: '浅色主题',
     id: 'light',
-    icon: <SunIcon className="h-4 w-4" />,
+    icon: <SunIcon className="h-4 w-4" aria-hidden="true" />,
   },
   {
-    label: 'Dark',
+    label: '深色主题',
     id: 'dark',
-    icon: <MoonIcon className="h-4 w-4" />,
+    icon: <MoonIcon className="h-4 w-4" aria-hidden="true" />,
   },
   {
-    label: 'System',
+    label: '跟随系统',
     id: 'system',
-    icon: <MonitorIcon className="h-4 w-4" />,
+    icon: <MonitorIcon className="h-4 w-4" aria-hidden="true" />,
   },
 ]
 
@@ -36,51 +36,61 @@ function ThemeSwitch() {
   }
 
   return (
-    <AnimatedBackground
-      className="pointer-events-none rounded-lg bg-zinc-100 dark:bg-zinc-800"
-      defaultValue={theme}
-      transition={{
-        type: 'spring',
-        bounce: 0,
-        duration: 0.2,
-      }}
-      enableHover={false}
-      onValueChange={(id) => {
-        setTheme(id as string)
-      }}
+    <div
+      role="radiogroup"
+      aria-label="主题切换"
+      className="inline-flex items-center gap-1.5"
     >
-      {THEMES_OPTIONS.map((theme) => {
-        return (
-          <button
-            key={theme.id}
-            className="inline-flex h-7 w-7 items-center justify-center text-zinc-500 transition-colors duration-100 focus-visible:outline-2 data-[checked=true]:text-zinc-950 dark:text-zinc-400 dark:data-[checked=true]:text-zinc-50"
-            type="button"
-            aria-label={`Switch to ${theme.label} theme`}
-            data-id={theme.id}
-          >
-            {theme.icon}
-          </button>
-        )
-      })}
-    </AnimatedBackground>
+      <AnimatedBackground
+        className="pointer-events-none rounded-lg bg-surface-elevated"
+        defaultValue={theme}
+        transition={{
+          type: 'spring',
+          bounce: 0,
+          duration: 0.2,
+        }}
+        enableHover={false}
+        onValueChange={(id) => {
+          if (id) setTheme(id)
+        }}
+      >
+        {THEMES_OPTIONS.map((option) => {
+          const isChecked = theme === option.id
+          return (
+            <button
+              key={option.id}
+              className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-fg-muted transition-colors duration-100 focus-visible:outline-2 data-[checked=true]:text-fg-primary sm:h-9 sm:w-9"
+              type="button"
+              role="radio"
+              aria-checked={isChecked}
+              aria-label={option.label}
+              data-id={option.id}
+            >
+              {option.icon}
+            </button>
+          )
+        })}
+      </AnimatedBackground>
+    </div>
   )
 }
 
 export function Footer() {
   return (
-    <footer className="mt-24 border-t border-zinc-100 px-0 py-4 dark:border-zinc-800">
-      <div className="flex items-center justify-between">
+    <footer className="mt-24 border-t border-border-subtle px-0 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
         <a
           href="https://github.com/sshuai001"
           target="_blank"
           rel="noopener noreferrer"
+          className="inline-flex min-h-11 min-w-11 items-center py-2 pr-2 text-xs text-fg-muted transition-colors hover:text-fg-primary"
         >
-          <TextLoop className="text-xs text-zinc-500">
+          <TextLoop className="text-xs text-fg-muted">
             <span>© 2026 邵帅.</span>
             <span>软件工程师</span>
           </TextLoop>
         </a>
-        <div className="text-xs text-zinc-400">
+        <div className="text-xs text-fg-muted">
           <ThemeSwitch />
         </div>
       </div>
