@@ -1,29 +1,30 @@
 'use client'
-import { TextMorph } from '@/components/ui/text-morph'
 import { ScrollProgress } from '@/components/ui/scroll-progress'
 import { useEffect, useState } from 'react'
 
 function CopyButton() {
-  const [text, setText] = useState('Copy')
+  const [copied, setCopied] = useState(false)
   const currentUrl = typeof window !== 'undefined' ? window.location.href : ''
 
   useEffect(() => {
-    setTimeout(() => {
-      setText('Copy')
+    if (!copied) return
+    const timer = setTimeout(() => {
+      setCopied(false)
     }, 2000)
-  }, [text])
+    return () => clearTimeout(timer)
+  }, [copied])
 
   return (
     <button
       onClick={() => {
-        setText('Copied')
-        navigator.clipboard.writeText(currentUrl)
+        setCopied(true)
+        navigator.clipboard?.writeText(currentUrl).catch(() => {})
       }}
-      className="font-base flex items-center gap-1 text-center text-sm text-fg-muted transition-colors hover:text-fg-primary"
+      className="font-base flex cursor-pointer items-center gap-1 text-center text-sm text-fg-muted transition-colors hover:text-fg-primary"
       type="button"
+      aria-live="polite"
     >
-      <TextMorph>{text}</TextMorph>
-      <span>URL</span>
+      <span>{copied ? '已复制链接' : '复制链接'}</span>
     </button>
   )
 }

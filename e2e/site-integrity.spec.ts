@@ -121,7 +121,9 @@ test.describe('MDX blog infrastructure routes', () => {
       }),
     ).toBeVisible()
     await expect(page.locator('pre code')).toBeVisible()
-    await expect(page.getByRole('button', { name: /URL/ })).toBeVisible()
+    await expect(
+      page.getByRole('button', { name: '复制链接' }),
+    ).toBeVisible()
 
     const coverPostResponse = await page.goto(
       '/blog/exploring-the-intersection-of-design-ai-and-design-engineering',

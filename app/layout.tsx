@@ -4,6 +4,7 @@ import './globals.css'
 import { Header } from './header'
 import { Footer } from './footer'
 import { ThemeProvider } from 'next-themes'
+import { MotionProvider } from '@/components/motion-provider'
 import { WEBSITE_URL } from '@/lib/constants'
 
 export const viewport: Viewport = {
@@ -53,13 +54,15 @@ export default function RootLayout({
           storageKey="theme"
           defaultTheme="system"
         >
-          <div className="flex min-h-screen w-full flex-col font-sans">
-            <div className="relative mx-auto w-full max-w-screen-sm flex-1 px-4 pt-20">
-              <Header />
-              {children}
-              <Footer />
+          <MotionProvider>
+            <div className="flex min-h-screen w-full flex-col font-sans">
+              <div className="relative mx-auto w-full max-w-screen-sm flex-1 px-4 pt-20">
+                <Header />
+                {children}
+                <Footer />
+              </div>
             </div>
-          </div>
+          </MotionProvider>
         </ThemeProvider>
       </body>
     </html>

@@ -7,19 +7,19 @@ import { useEffect, useState } from 'react'
 
 const THEMES_OPTIONS = [
   {
-    label: 'Light',
+    label: '浅色主题',
     id: 'light',
-    icon: <SunIcon className="h-4 w-4" />,
+    icon: <SunIcon className="h-4 w-4" aria-hidden="true" />,
   },
   {
-    label: 'Dark',
+    label: '深色主题',
     id: 'dark',
-    icon: <MoonIcon className="h-4 w-4" />,
+    icon: <MoonIcon className="h-4 w-4" aria-hidden="true" />,
   },
   {
-    label: 'System',
+    label: '跟随系统',
     id: 'system',
-    icon: <MonitorIcon className="h-4 w-4" />,
+    icon: <MonitorIcon className="h-4 w-4" aria-hidden="true" />,
   },
 ]
 
@@ -36,33 +36,42 @@ function ThemeSwitch() {
   }
 
   return (
-    <AnimatedBackground
-      className="pointer-events-none rounded-lg bg-surface-elevated"
-      defaultValue={theme}
-      transition={{
-        type: 'spring',
-        bounce: 0,
-        duration: 0.2,
-      }}
-      enableHover={false}
-      onValueChange={(id) => {
-        setTheme(id as string)
-      }}
+    <div
+      role="radiogroup"
+      aria-label="主题切换"
+      className="inline-flex items-center"
     >
-      {THEMES_OPTIONS.map((theme) => {
-        return (
-          <button
-            key={theme.id}
-            className="inline-flex h-7 w-7 items-center justify-center text-fg-muted transition-colors duration-100 focus-visible:outline-2 data-[checked=true]:text-fg-primary"
-            type="button"
-            aria-label={`Switch to ${theme.label} theme`}
-            data-id={theme.id}
-          >
-            {theme.icon}
-          </button>
-        )
-      })}
-    </AnimatedBackground>
+      <AnimatedBackground
+        className="pointer-events-none rounded-lg bg-surface-elevated"
+        defaultValue={theme}
+        transition={{
+          type: 'spring',
+          bounce: 0,
+          duration: 0.2,
+        }}
+        enableHover={false}
+        onValueChange={(id) => {
+          if (id) setTheme(id)
+        }}
+      >
+        {THEMES_OPTIONS.map((option) => {
+          const isChecked = theme === option.id
+          return (
+            <button
+              key={option.id}
+              className="inline-flex h-7 w-7 cursor-pointer items-center justify-center text-fg-muted transition-colors duration-100 focus-visible:outline-2 data-[checked=true]:text-fg-primary"
+              type="button"
+              role="radio"
+              aria-checked={isChecked}
+              aria-label={option.label}
+              data-id={option.id}
+            >
+              {option.icon}
+            </button>
+          )
+        })}
+      </AnimatedBackground>
+    </div>
   )
 }
 

@@ -8,6 +8,7 @@ import {
   Transition,
   Variant,
   Variants,
+  useReducedMotion,
 } from 'motion/react'
 import React from 'react'
 
@@ -223,8 +224,19 @@ export function TextEffect({
   segmentTransition,
   style,
 }: TextEffectProps) {
+  const prefersReducedMotion = useReducedMotion()
   const segments = splitText(children, per)
   const MotionTag = motion[as as keyof typeof motion] as typeof motion.div
+
+  if (prefersReducedMotion) {
+    if (!trigger) return null
+    const StaticTag = as as React.ElementType
+    return (
+      <StaticTag className={className} style={style}>
+        {children}
+      </StaticTag>
+    )
+  }
 
   const baseVariants = preset
     ? presetVariants[preset]

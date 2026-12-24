@@ -1,15 +1,9 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { CheckIcon, CopyIcon, MailIcon, XIcon } from 'lucide-react'
+import { CheckIcon, CopyIcon, MailIcon } from 'lucide-react'
 import { Magnetic } from '@/components/ui/magnetic'
-import {
-  MorphingDialog,
-  MorphingDialogTrigger,
-  MorphingDialogContent,
-  MorphingDialogClose,
-  MorphingDialogContainer,
-} from '@/components/ui/morphing-dialog'
+import { ProjectVideo } from '@/components/project-video'
 import Link from 'next/link'
 import { AnimatedBackground } from '@/components/ui/animated-background'
 import {
@@ -38,56 +32,6 @@ const VARIANTS_SECTION = {
 
 const TRANSITION_SECTION = {
   duration: 0.3,
-}
-
-type ProjectVideoProps = {
-  src: string
-}
-
-function ProjectVideo({ src }: ProjectVideoProps) {
-  return (
-    <MorphingDialog
-      transition={{
-        type: 'spring',
-        bounce: 0,
-        duration: 0.3,
-      }}
-    >
-      <MorphingDialogTrigger>
-        <video
-          src={src}
-          autoPlay
-          loop
-          muted
-          className="aspect-video w-full cursor-zoom-in rounded-xl"
-        />
-      </MorphingDialogTrigger>
-      <MorphingDialogContainer>
-        <MorphingDialogContent className="relative aspect-video rounded-2xl bg-zinc-50 p-1 ring-1 ring-zinc-200/50 ring-inset dark:bg-zinc-950 dark:ring-zinc-800/50">
-          <video
-            src={src}
-            autoPlay
-            loop
-            muted
-            className="aspect-video h-[50vh] w-full rounded-xl md:h-[70vh]"
-          />
-        </MorphingDialogContent>
-        <MorphingDialogClose
-          className="fixed top-6 right-6 h-fit w-fit rounded-full bg-white p-1"
-          variants={{
-            initial: { opacity: 0 },
-            animate: {
-              opacity: 1,
-              transition: { delay: 0.3, duration: 0.1 },
-            },
-            exit: { opacity: 0, transition: { duration: 0 } },
-          }}
-        >
-          <XIcon className="h-5 w-5 text-zinc-500" />
-        </MorphingDialogClose>
-      </MorphingDialogContainer>
-    </MorphingDialog>
-  )
 }
 
 function SocialIcon({ icon }: { icon: SocialIconKey }) {
@@ -268,25 +212,27 @@ export default function Personal() {
           variants={VARIANTS_SECTION}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-5 text-xl font-medium text-balance text-fg-primary">
+          <h2 className="mb-5 text-xl font-medium text-balance text-fg-primary">
             精选项目
-          </h3>
+          </h2>
           <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
             {PROJECTS.map((project) => (
               <div key={project.name} className="space-y-2">
                 <div className="relative rounded-2xl bg-surface-elevated/60 p-1 ring-1 ring-border-subtle ring-inset">
-                  <ProjectVideo src={project.video} />
+                  <ProjectVideo src={project.video} title={project.name} />
                 </div>
                 <div className="px-1">
-                  <a
-                    className="font-base group relative inline-block font-[450] text-fg-primary"
-                    href={project.link}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {project.name}
-                    <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-fg-primary transition-all duration-200 group-hover:max-w-full"></span>
-                  </a>
+                  <h3 className="text-base font-[450]">
+                    <a
+                      className="font-base group relative inline-block text-fg-primary"
+                      href={project.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {project.name}
+                      <span className="absolute bottom-0.5 left-0 block h-[1px] w-full max-w-0 bg-fg-primary transition-all duration-200 group-hover:max-w-full"></span>
+                    </a>
+                  </h3>
                   <p className="text-base text-pretty text-fg-muted">
                     {project.description}
                   </p>
@@ -302,9 +248,9 @@ export default function Personal() {
           variants={VARIANTS_SECTION}
           transition={TRANSITION_SECTION}
         >
-          <h3 className="mb-3 text-xl font-medium text-balance text-fg-primary">
+          <h2 className="mb-3 text-xl font-medium text-balance text-fg-primary">
             文章
-          </h3>
+          </h2>
           <div className="flex flex-col space-y-0">
             <AnimatedBackground
               enableHover
@@ -323,9 +269,9 @@ export default function Personal() {
                   data-id={post.uid}
                 >
                   <div className="flex flex-col space-y-1">
-                    <h4 className="font-normal text-balance text-fg-primary">
+                    <h3 className="font-normal text-balance text-fg-primary">
                       {post.title}
-                    </h4>
+                    </h3>
                     <p className="text-pretty text-fg-muted">
                       {post.description}
                     </p>
@@ -341,9 +287,9 @@ export default function Personal() {
         variants={VARIANTS_SECTION}
         transition={TRANSITION_SECTION}
       >
-        <h3 className="mb-5 text-xl font-medium text-balance text-fg-primary">
+        <h2 className="mb-5 text-xl font-medium text-balance text-fg-primary">
           联系我
-        </h3>
+        </h2>
         <div className="flex flex-wrap items-center justify-start gap-3">
           {EMAIL && <MagneticEmailLink email={EMAIL} />}
           {SOCIAL_LINKS.map((link) => (
