@@ -1,9 +1,10 @@
 'use client'
 
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useEffect, useRef } from 'react'
 import {
   motion,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   type SpringOptions,
 } from 'motion/react'
@@ -18,6 +19,11 @@ export type MagneticProps = {
   springOptions?: SpringOptions
 }
 
+function isFinePointer(): boolean {
+  if (typeof window === 'undefined' || !window.matchMedia) return false
+  return window.matchMedia('(pointer: fine)').matches
+}
+
 export function Magnetic({
   children,
   intensity = 0.6,
@@ -25,8 +31,9 @@ export function Magnetic({
   actionArea = 'self',
   springOptions = SPRING_CONFIG,
 }: MagneticProps) {
-  const [isHovered, setIsHovered] = useState(false)
+  const prefersReducedMotion = useReducedMotion()
   const ref = useRef<HTMLDivElement>(null)
+  const rectRef = useRef<DOMRect | null>(null)
 
   const x = useMotionValue(0)
   const y = useMotionValue(0)
@@ -34,18 +41,54 @@ export function Magnetic({
   const springX = useSpring(x, springOptions)
   const springY = useSpring(y, springOptions)
 
+  const updateOffset = (clientX: number, clientY: number) => {
+    const rect = rectRef.current
+    if (!rect) return
+
+    const centerX = rect.left + rect.width / 2
+    const centerY = rect.top + rect.height / 2
+    const distanceX = clientX - centerX
+    const distanceY = clientY - centerY
+    const absoluteDistance = Math.hypot(distanceX, distanceY)
+
+    if (absoluteDistance <= range) {
+      const scale = 1 - absoluteDistance / range
+      x.set(distanceX * intensity * scale)
+      y.set(distanceY * intensity * scale)
+    } else {
+      x.set(0)
+      y.set(0)
+    }
+  }
+
+  const resetOffset = () => {
+    rectRef.current = null
+    x.set(0)
+    y.set(0)
+  }
+
   useEffect(() => {
-    const calculateDistance = (e: MouseEvent) => {
-      if (ref.current) {
-        const rect = ref.current.getBoundingClientRect()
+    if (prefersReducedMotion || actionArea === 'self' || !isFinePointer()) {
+      return
+    }
+
+    if (actionArea === 'parent') {
+      const parent = ref.current?.parentElement
+      if (!parent) return
+
+      const handleParentMove = (event: PointerEvent) => {
+        if (!rectRef.current && ref.current) {
+          rectRef.current = ref.current.getBoundingClientRect()
+        }
+        const rect = rectRef.current
+        if (!rect) return
         const centerX = rect.left + rect.width / 2
         const centerY = rect.top + rect.height / 2
-        const distanceX = e.clientX - centerX
-        const distanceY = e.clientY - centerY
+        const distanceX = event.clientX - centerX
+        const distanceY = event.clientY - centerY
+        const absoluteDistance = Math.hypot(distanceX, distanceY)
 
-        const absoluteDistance = Math.sqrt(distanceX ** 2 + distanceY ** 2)
-
-        if (isHovered && absoluteDistance <= range) {
+        if (absoluteDistance <= range) {
           const scale = 1 - absoluteDistance / range
           x.set(distanceX * intensity * scale)
           y.set(distanceY * intensity * scale)
@@ -54,57 +97,97 @@ export function Magnetic({
           y.set(0)
         }
       }
-    }
 
-    document.addEventListener('mousemove', calculateDistance)
+      const handleParentEnter = () => {
+        if (ref.current) {
+          rectRef.current = ref.current.getBoundingClientRect()
+        }
+        parent.addEventListener('pointermove', handleParentMove)
+      }
 
-    return () => {
-      document.removeEventListener('mousemove', calculateDistance)
-    }
-  }, [ref, isHovered, intensity, range])
+      const handleParentLeave = () => {
+        parent.removeEventListener('pointermove', handleParentMove)
+        rectRef.current = null
+        x.set(0)
+        y.set(0)
+      }
 
-  useEffect(() => {
-    if (actionArea === 'parent' && ref.current?.parentElement) {
-      const parent = ref.current.parentElement
-
-      const handleParentEnter = () => setIsHovered(true)
-      const handleParentLeave = () => setIsHovered(false)
-
-      parent.addEventListener('mouseenter', handleParentEnter)
-      parent.addEventListener('mouseleave', handleParentLeave)
+      parent.addEventListener('pointerenter', handleParentEnter)
+      parent.addEventListener('pointerleave', handleParentLeave)
 
       return () => {
-        parent.removeEventListener('mouseenter', handleParentEnter)
-        parent.removeEventListener('mouseleave', handleParentLeave)
+        parent.removeEventListener('pointerenter', handleParentEnter)
+        parent.removeEventListener('pointerleave', handleParentLeave)
+        parent.removeEventListener('pointermove', handleParentMove)
       }
-    } else if (actionArea === 'global') {
-      setIsHovered(true)
     }
-  }, [actionArea])
 
-  const handleMouseEnter = () => {
-    if (actionArea === 'self') {
-      setIsHovered(true)
+    if (actionArea === 'global') {
+      const handleGlobalMove = (event: PointerEvent) => {
+        if (!ref.current) return
+        const rect = ref.current.getBoundingClientRect()
+        const centerX = rect.left + rect.width / 2
+        const centerY = rect.top + rect.height / 2
+        const distanceX = event.clientX - centerX
+        const distanceY = event.clientY - centerY
+        const absoluteDistance = Math.hypot(distanceX, distanceY)
+
+        if (absoluteDistance <= range) {
+          const scale = 1 - absoluteDistance / range
+          x.set(distanceX * intensity * scale)
+          y.set(distanceY * intensity * scale)
+        } else {
+          x.set(0)
+          y.set(0)
+        }
+      }
+
+      document.addEventListener('pointermove', handleGlobalMove)
+      return () => {
+        document.removeEventListener('pointermove', handleGlobalMove)
+      }
+    }
+  }, [actionArea, intensity, prefersReducedMotion, range, x, y])
+
+  const handlePointerEnter = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      actionArea !== 'self' ||
+      prefersReducedMotion ||
+      event.pointerType !== 'mouse' ||
+      !isFinePointer()
+    ) {
+      return
+    }
+    if (ref.current) {
+      rectRef.current = ref.current.getBoundingClientRect()
     }
   }
 
-  const handleMouseLeave = () => {
-    if (actionArea === 'self') {
-      setIsHovered(false)
-      x.set(0)
-      y.set(0)
+  const handlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    if (
+      actionArea !== 'self' ||
+      prefersReducedMotion ||
+      event.pointerType !== 'mouse' ||
+      !rectRef.current
+    ) {
+      return
     }
+    updateOffset(event.clientX, event.clientY)
+  }
+
+  const handlePointerLeave = () => {
+    if (actionArea !== 'self') return
+    resetOffset()
   }
 
   return (
     <motion.div
       ref={ref}
-      onMouseEnter={actionArea === 'self' ? handleMouseEnter : undefined}
-      onMouseLeave={actionArea === 'self' ? handleMouseLeave : undefined}
-      style={{
-        x: springX,
-        y: springY,
-      }}
+      data-magnetic=""
+      onPointerEnter={actionArea === 'self' ? handlePointerEnter : undefined}
+      onPointerMove={actionArea === 'self' ? handlePointerMove : undefined}
+      onPointerLeave={actionArea === 'self' ? handlePointerLeave : undefined}
+      style={prefersReducedMotion ? undefined : { x: springX, y: springY }}
     >
       {children}
     </motion.div>

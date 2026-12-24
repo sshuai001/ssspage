@@ -1,25 +1,39 @@
 'use client'
 import { ScrollProgress } from '@/components/ui/scroll-progress'
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 
 function CopyButton() {
   const [copied, setCopied] = useState(false)
-  const currentUrl = typeof window !== 'undefined' ? window.location.href : ''
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    if (!copied) return
-    const timer = setTimeout(() => {
+    return () => {
+      if (timerRef.current) clearTimeout(timerRef.current)
+    }
+  }, [])
+
+  const handleCopy = async () => {
+    const currentUrl = typeof window !== 'undefined' ? window.location.href : ''
+    try {
+      await navigator.clipboard.writeText(currentUrl)
+    } catch {
+      const input = document.createElement('input')
+      input.value = currentUrl
+      document.body.appendChild(input)
+      input.select()
+      document.execCommand('copy')
+      document.body.removeChild(input)
+    }
+    setCopied(true)
+    if (timerRef.current) clearTimeout(timerRef.current)
+    timerRef.current = setTimeout(() => {
       setCopied(false)
     }, 2000)
-    return () => clearTimeout(timer)
-  }, [copied])
+  }
 
   return (
     <button
-      onClick={() => {
-        setCopied(true)
-        navigator.clipboard?.writeText(currentUrl).catch(() => {})
-      }}
+      onClick={handleCopy}
       className="font-base flex cursor-pointer items-center gap-1 text-center text-sm text-fg-muted transition-colors hover:text-fg-primary"
       type="button"
       aria-live="polite"

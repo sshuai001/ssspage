@@ -28,17 +28,36 @@ export function ProjectVideo({
   const prefersReducedMotion = useReducedMotion()
   const [userPaused, setUserPaused] = useState(false)
   const [isPlaying, setIsPlaying] = useState(false)
+  const [isInView, setIsInView] = useState(true)
+  const containerRef = useRef<HTMLDivElement | null>(null)
   const previewVideoRef = useRef<HTMLVideoElement | null>(null)
   const dialogVideoRef = useRef<HTMLVideoElement | null>(null)
+
+  useEffect(() => {
+    const node = containerRef.current
+    if (!node || typeof IntersectionObserver === 'undefined') return
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0]
+        if (entry) {
+          setIsInView(entry.isIntersecting)
+        }
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(node)
+    return () => observer.disconnect()
+  }, [])
 
   useEffect(() => {
     const video = previewVideoRef.current
     if (!video) return
 
-    if (prefersReducedMotion || userPaused) {
+    if (prefersReducedMotion || userPaused || !isInView) {
       video.pause()
       setIsPlaying(false)
-    } else {
+    } else if (src) {
       const playPromise = video.play()
       if (playPromise) {
         playPromise
@@ -46,7 +65,7 @@ export function ProjectVideo({
           .catch(() => setIsPlaying(false))
       }
     }
-  }, [prefersReducedMotion, userPaused])
+  }, [prefersReducedMotion, userPaused, isInView, src])
 
   const togglePlayback = () => {
     const video = previewVideoRef.current
@@ -84,7 +103,7 @@ export function ProjectVideo({
   const videoSrc = src || undefined
 
   return (
-    <div className="relative">
+    <div ref={containerRef} className="relative">
       <MorphingDialog
         transition={{
           type: 'spring',
